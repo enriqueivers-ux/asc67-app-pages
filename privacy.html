@@ -56,8 +56,8 @@
       <li>a <strong>Firebase installation ID</strong>.</li>
     </ul>
     <p>These are used only to deliver announcements to your device and are handled by Google under <a href="https://policies.google.com/privacy">Google&rsquo;s privacy policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase&rsquo;s privacy information</a>. Google may also process technical data such as your IP address and device/app details when your device connects to Firebase. We use only the messaging feature: Firebase Analytics and Crashlytics are not part of the app. We do not receive or keep a list of tokens, and the app does not tie the token to your identity. Announcements are sent to the topic as a whole, not to individuals.</p>
-    <p>If you turn announcements off again, the app unsubscribes your device, deletes the FCM registration token, and deletes the Firebase installation ID.</p>
-    <p>Session reminders are scheduled on your phone and work without announcements, whether announcements are on or off.</p>
+    <p>If you turn announcements off again, the app unsubscribes your device, deletes the FCM registration token, and deletes the Firebase installation ID. If you are offline at that moment, the app finishes removing them the next time it opens with a connection.</p>
+    <p>Session reminders are scheduled on your phone and work without announcements, whether announcements are on or off. If you decline notification permission, the app does not subscribe to announcements.</p>
 
     <h3>App updates (Expo&rsquo;s update service)</h3>
     <p>So that fixes can reach your phone without a new app-store release, the app contacts Expo&rsquo;s update service (<code>u.expo.dev</code>, run by Expo) each time it starts, and downloads a newer version of the app&rsquo;s code if we have published one. This happens in the background and does not interrupt you: a new version is used from the next time you open the app. If you are offline, the check fails quietly and the app works as before.</p>
