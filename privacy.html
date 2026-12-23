@@ -26,7 +26,7 @@
       <p>Organizer announcements: This app doesn't collect any information about you, and your selections stay on your phone. Announcements from the organizers are delivered by Google Firebase, which gives your phone a random device ID. Leave this off and the app won't contact Firebase.</p>
     </aside>
 
-    <p class="meta"><strong>Effective date:</strong> 2026-12-21<br>
+    <p class="meta"><strong>Effective date:</strong> 2026-12-22<br>
     <strong>Developer:</strong> PolyManagement<br>
     <strong>Contact:</strong> <a href="mailto:enrique@polymanagement.com">enrique@polymanagement.com</a></p>
 
@@ -36,7 +36,7 @@
     <p>The app has no accounts and no sign-in. We do not run a server that stores data about you.</p>
 
     <h2>Data we collect</h2>
-    <p><strong>We (PolyManagement) do not collect, receive or store personal data from the app.</strong> The app contains no advertising, no analytics, no crash-reporting and no tracking software. We never sell or share your data.</p>
+    <p><strong>We (PolyManagement) do not collect, receive or store personal data from the app.</strong> The app contains no advertising, no analytics, no crash-reporting service and no tracking software. We never sell or share your data. (The app&rsquo;s update check, described below, includes a short error message only if the app failed to start the previous time.)</p>
     <p>Some data is handled on your device or by the services below, so that the app works:</p>
 
     <h3>Stored only on your device</h3>
@@ -59,6 +59,16 @@
     <p>If you turn announcements off again, the app unsubscribes your device, deletes the FCM registration token, and deletes the Firebase installation ID.</p>
     <p>Session reminders are scheduled on your phone and work without announcements, whether announcements are on or off.</p>
 
+    <h3>App updates (Expo&rsquo;s update service)</h3>
+    <p>So that fixes can reach your phone without a new app-store release, the app contacts Expo&rsquo;s update service (<code>u.expo.dev</code>, run by Expo) each time it starts, and downloads a newer version of the app&rsquo;s code if we have published one. This happens in the background and does not interrupt you: a new version is used from the next time you open the app. If you are offline, the check fails quietly and the app works as before.</p>
+    <p>Each check sends only technical information:</p>
+    <ul>
+      <li>the platform (Android or iOS), the app&rsquo;s version, its update channel (for example &ldquo;production&rdquo;), and the ID of the app code currently on your phone;</li>
+      <li>an <strong>EAS client ID</strong>: a random identifier the app creates on your phone the first time it checks, and keeps until you uninstall the app. It is not linked to your identity, your selections or any other ID. Expo uses it to deliver updates (including releasing an update to only part of the users) and to count how many installs run each update;</li>
+      <li>only if the app failed to start the previous time: a short technical error message about that failure (at most 1,024 characters), so a broken update can be detected. It does not contain your selections or other app data.</li>
+    </ul>
+    <p>Like any web request, this also lets Expo see your IP address. Expo handles this under <a href="https://expo.dev/privacy">Expo&rsquo;s privacy policy</a>. Expo shows us only totals (for example how many installs are running an update), never who you are.</p>
+
     <h3>The conference website (asc67.org)</h3>
     <p>The app downloads the schedule, and speaker photos shown on session pages, from the conference website <a href="https://asc67.org">asc67.org</a>. Like any web request, this lets that website&rsquo;s operators see your IP address and the app&rsquo;s user agent. No account information or app data is sent with these requests. The conference website is run by the conference organizers, not by us; see its own policies.</p>
 
@@ -72,7 +82,7 @@
     <p>The About screen links to an anonymous <a href="https://forms.gle/sc2nAwLRXSHBjHLF9">Google Form for feedback</a> and to an email address (<a href="mailto:enrique@polymanagement.com">enrique@polymanagement.com</a>). Tapping them opens your browser or mail app; what you enter there is handled by Google Forms or your email provider, not by the app. The form does not collect your email address. If you email us, we get your email address and the message, and use them only to reply.</p>
 
     <h2>How we use data</h2>
-    <p>Only to run the features above: show the schedule, remind you of sessions, add sessions to your calendar, and deliver organizer announcements.</p>
+    <p>Only to run the features above: show the schedule, remind you of sessions, add sessions to your calendar, deliver organizer announcements, and deliver fixes to the app.</p>
 
     <h2>Third parties</h2>
     <div class="table-wrap">
@@ -89,6 +99,11 @@
             <td>Google Firebase Cloud Messaging</td>
             <td>Delivers announcements (only if you turn them on)</td>
             <td>FCM token, Firebase installation ID, IP address, device/app details</td>
+          </tr>
+          <tr>
+            <td>Expo (EAS Update, <code>u.expo.dev</code>)</td>
+            <td>Checks for and delivers app fixes, on every start</td>
+            <td>IP address, platform, app version, update channel and ID, random EAS client ID, a short error message after a failed start</td>
           </tr>
           <tr>
             <td>Conference website (<a href="https://asc67.org">asc67.org</a>)</td>
@@ -111,7 +126,7 @@
     <p>We do not sell data, use advertising or share data for advertising.</p>
 
     <h2>Retention</h2>
-    <p>We hold no personal data. Data on your device stays until you clear it or uninstall the app. Turning organizer announcements off deletes the FCM token and Firebase installation ID. Otherwise, FCM tokens and installation IDs are managed by Google and expire or are refreshed when the app is uninstalled or unused. Emails you send us are kept only as long as needed to reply.</p>
+    <p>We hold no personal data. Data on your device stays until you clear it or uninstall the app. Turning organizer announcements off deletes the FCM token and Firebase installation ID. Otherwise, FCM tokens and installation IDs are managed by Google and expire or are refreshed when the app is uninstalled or unused. Expo keeps update-check data under its own privacy policy; the EAS client ID on your phone is deleted when you uninstall the app. Emails you send us are kept only as long as needed to reply.</p>
 
     <h2>Deleting your data</h2>
     <p>Uninstall the app to remove everything stored on your device. Turn announcements off in the app&rsquo;s Settings to stop them; turning them off deletes the FCM token and Firebase installation ID, and uninstalling also lets the FCM token expire. Because we hold no personal data about you, there is nothing for us to delete. If you emailed us and want that deleted, write to the address below.</p>
